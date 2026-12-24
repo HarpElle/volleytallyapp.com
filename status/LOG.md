@@ -1,5 +1,11 @@
 # volleytallyapp.com — status log (newest first)
 
+## 2026-12-24 — Claude Code (Opus 5.6)
+
+- Branch `claude/journey-fixes`, not pushed: `/help/` "Live match sharing" now
+  says to tap the Live icon and choose "Share this Match live". The old text
+  named "Go Live" and "Share Live Match", which are not in VolleyTally 4.1.0.
+
 ## 2026-11-27 — Claude Code (Opus 5.5)
 
 - Merged PR #9 with Jason's go: `/privacy/` Fan Zone paragraph, effective date moved to November 27, 2026. Verified live. Previous main: c719cdf.

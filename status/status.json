@@ -6,14 +6,15 @@
   "stage": "live",
   "health": "idle",
   "summary": "VolleyTally marketing and support site.",
-  "updatedAt": "2026-11-27",
-  "updatedBy": "Claude Code (Opus 5.5)",
+  "updatedAt": "2026-12-24",
+  "updatedBy": "Claude Code (Opus 5.6)",
   "current": [
     "Last change 2026-09-19: /help/#overlay livestream overlay section (PR #5, merge d05a9cd), verified live. Three dirty local files on Primary."
   ],
   "inFlight": [
     "/privacy/ Fan Zone paragraph merged 2026-11-27 (PR #9), verified live.",
-    "WP-18b (PR #10): hosted promo JSON with every value false, /watch/ phase from the file per D47 A, /help/#volleytrack. Merge needs Jason's go."
+    "WP-18b (PR #10): hosted promo JSON with every value false, /watch/ phase from the file per D47 A, /help/#volleytrack. Merge needs Jason's go.",
+    "Branch claude/journey-fixes (local commits, not pushed, not live): /help/ Live match sharing gives the steps VolleyTally 4.1.0 shows."
   ],
   "blockers": [],
   "decisions": [],
