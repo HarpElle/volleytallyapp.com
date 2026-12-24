@@ -5,6 +5,10 @@
 - Branch `claude/journey-fixes`, not pushed: `/help/` "Live match sharing" now
   says to tap the Live icon and choose "Share this Match live". The old text
   named "Go Live" and "Share Live Match", which are not in VolleyTally 4.1.0.
+- Same branch: `/live/` checks codes by the app's rule, as `/watch/` does
+  (4 or 6 characters from the app's alphabet). A code that cannot be valid
+  gets a message instead of an open button, and `404.html` now sends any
+  single `/live/` segment to that page. `/watch/` is unchanged.
 
 ## 2026-11-27 — Claude Code (Opus 5.5)
 

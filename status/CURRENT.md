@@ -14,7 +14,7 @@ VolleyTally marketing and support site.
 
 - `/privacy/` Fan Zone paragraph (VolleyTally 4.1 WP-08a): merged 2026-11-27 (PR #9, effective date November 27, 2026), verified live.
 - Branch `site/wp18b-watch-promo` (WP-18b, PR #10; merge is a production deploy and needs Jason's go): `config/volleytrack-promo-v1.json` (every value false), `/watch/` phase driven by `watchPage.tallyFirst` per D47 A (VolleyTrack first by default; Android Google Play fix), `/help/#volleytrack`.
-- Branch `claude/journey-fixes` (local commits, not pushed, not live): `/help/` "Live match sharing" gives the steps VolleyTally 4.1.0 shows.
+- Branch `claude/journey-fixes` (local commits, not pushed, not live): `/help/` "Live match sharing" gives the steps VolleyTally 4.1.0 shows; `/live/` says so when a match code cannot be valid.
 
 ## Blockers
 
