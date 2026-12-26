@@ -1,5 +1,16 @@
 # volleytallyapp.com — status log (newest first)
 
+## 2026-12-26 — Grok Build
+
+- Git history shows PR #10 merged as `7f5c301`. `status/CURRENT.md` and
+  `status/status.json` no longer say that pull request is waiting.
+- Same local branch `grok/live-page`, not pushed: `/live/` on a computer
+  leaves out the phone-only open button, shows both stores, and says to
+  open the link on a phone or enter the code in VolleyTally. A blank code
+  is missing, not wrong. `/help/` wraps the overlay link, the header name
+  is readable, and the overlay section says "Share this Match live".
+  `/watch/`, `config/`, and the store switch are unchanged.
+
 ## 2026-12-24 — Claude Code (Opus 5.6)
 
 - Branch `claude/journey-fixes`, not pushed: `/help/` "Live match sharing" now
