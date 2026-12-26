@@ -1,5 +1,11 @@
 # volleytallyapp.com — status log (newest first)
 
+## 2026-12-26 — Claude Code (Opus 5.6)
+
+- Reviewed Grok Build's branch on five device sizes and released it. Help
+  headings now stop below the fixed header when a link opens one, such as
+  `/help/#overlay`.
+
 ## 2026-12-26 — Grok Build
 
 - Git history shows PR #10 merged as `7f5c301`. `status/CURRENT.md` and

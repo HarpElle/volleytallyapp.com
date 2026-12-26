@@ -38,3 +38,4 @@ footer { padding:54px var(--pad) 32px; background:#080807; } .footer-main { widt
 h1 { letter-spacing:-.03em; line-height:.96; }
 h2 { letter-spacing:-.02em; line-height:1.02; }
 .feature-copy h3,.steps h3,.faq h3,.article-wrap h2 { letter-spacing:-.01em; }
+.help-page .article-wrap [id]{scroll-margin-top:96px}

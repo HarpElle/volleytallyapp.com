@@ -15,7 +15,7 @@
   ],
   "inFlight": [
     "/privacy/ Fan Zone paragraph merged 2026-11-27 (PR #9), verified live.",
-    "Branch grok/live-page (local commits, not pushed, not live): /help/ names the real Live buttons; /live/ explains a bad or blank match code; a computer sees both stores and no phone-only open button; Help wraps the overlay link, the header name is readable, and the overlay section says Share this Match live."
+    "Help and /live/ fixes of 2026-12-26: in this release."
   ],
   "blockers": [],
   "decisions": [],

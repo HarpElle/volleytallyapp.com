@@ -1,6 +1,6 @@
 # volleytallyapp.com — current state
 
-Updated: 2026-12-26 by Grok Build
+Updated: 2026-12-26 by Claude Code
 Stage: **live** · Health: **idle**
 
 VolleyTally marketing and support site.
@@ -15,7 +15,7 @@ VolleyTally marketing and support site.
 ## In flight
 
 - `/privacy/` Fan Zone paragraph (VolleyTally 4.1 WP-08a): merged 2026-11-27 (PR #9, effective date November 27, 2026), verified live.
-- Branch `grok/live-page` (local commits, not pushed, not live): `/help/` names the real Live buttons; `/live/` explains a bad or blank match code; a computer sees both stores and no phone-only open button; Help wraps the overlay link, the header name is readable, and the overlay section says "Share this Match live".
+- None. The Help and `/live/` fixes of December 26 are in this release.
 
 ## Blockers
 
