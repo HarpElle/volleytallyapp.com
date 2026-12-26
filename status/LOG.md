@@ -1,5 +1,32 @@
 # volleytallyapp.com — status log (newest first)
 
+## 2026-12-26 — Claude Code (Opus 5.6)
+
+- Reviewed Grok Build's branch on five device sizes and released it. Help
+  headings now stop below the fixed header when a link opens one, such as
+  `/help/#overlay`.
+
+## 2026-12-26 — Grok Build
+
+- Git history shows PR #10 merged as `7f5c301`. `status/CURRENT.md` and
+  `status/status.json` no longer say that pull request is waiting.
+- Same local branch `grok/live-page`, not pushed: `/live/` on a computer
+  leaves out the phone-only open button, shows both stores, and says to
+  open the link on a phone or enter the code in VolleyTally. A blank code
+  is missing, not wrong. `/help/` wraps the overlay link, the header name
+  is readable, and the overlay section says "Share this Match live".
+  `/watch/`, `config/`, and the store switch are unchanged.
+
+## 2026-12-24 — Claude Code (Opus 5.6)
+
+- Branch `claude/journey-fixes`, not pushed: `/help/` "Live match sharing" now
+  says to tap the Live icon and choose "Share this Match live". The old text
+  named "Go Live" and "Share Live Match", which are not in VolleyTally 4.1.0.
+- Same branch: `/live/` checks codes by the app's rule, as `/watch/` does
+  (4 or 6 characters from the app's alphabet). A code that cannot be valid
+  gets a message instead of an open button, and `404.html` now sends any
+  single `/live/` segment to that page. `/watch/` is unchanged.
+
 ## 2026-11-27 — Claude Code (Opus 5.5)
 
 - Merged PR #9 with Jason's go: `/privacy/` Fan Zone paragraph, effective date moved to November 27, 2026. Verified live. Previous main: c719cdf.

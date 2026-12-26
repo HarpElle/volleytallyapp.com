@@ -59,7 +59,12 @@
      *
      * VolleyTally can still open a VolleyTrack broadcast by code from inside
      * the app — that is a one-way capability and does not belong in this chain.
+     *
+     * Codes follow the app's rules (isValidJoinCode), as on /watch/: decode,
+     * trim, uppercase, then exactly 4 or 6 characters from the alphabet below.
      */
+    var ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    var CODE_PATTERN = new RegExp('^(?:[' + ALPHABET + ']{4}|[' + ALPHABET + ']{6})$');
     var VOLLEYTALLY = {
       name: 'VolleyTally',
       scheme: function (code) { return 'volleytally://spectate/' + code; },
@@ -71,23 +76,52 @@
     var m = location.pathname.match(/^\/live\/([A-Za-z0-9]{3,8})\/?$/);
     if (m) code = m[1];
     if (!code) code = new URLSearchParams(location.search).get('c');
-    if (code) code = code.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8) || null;
+    var badCode = false;
+    if (code) {
+      try { code = decodeURIComponent(code); } catch (e) { /* keep it raw; it fails validation */ }
+      code = code.trim().toUpperCase();
+      if (!code) { code = null; }
+      else if (!CODE_PATTERN.test(code)) { badCode = true; code = null; }
+    }
 
     var codeBox = document.getElementById('code-box');
     var actions = document.getElementById('actions');
     var alt = document.getElementById('alt');
-    var isAndroid = /Android/i.test(navigator.userAgent);
-    var storeHref = (isAndroid && VOLLEYTALLY.playStore) ? VOLLEYTALLY.playStore : VOLLEYTALLY.appStore;
-    var storeLabel = 'Get VolleyTally' + (isAndroid && VOLLEYTALLY.playStore ? ' on Google Play' : ' on the App Store');
+
+    function platform() {
+      var ua = navigator.userAgent || '';
+      if (/Android/i.test(ua)) return 'android';
+      if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+      return 'other';
+    }
+
+    function storeButton(href, label) {
+      var a = document.createElement('a');
+      a.className = 'button button-quiet';
+      a.href = href;
+      a.rel = 'noopener';
+      a.textContent = label;
+      return a;
+    }
+
+    function addStores(plat) {
+      if (plat === 'android') {
+        actions.appendChild(storeButton(VOLLEYTALLY.playStore, 'Get VolleyTally on Google Play'));
+      } else if (plat === 'ios') {
+        actions.appendChild(storeButton(VOLLEYTALLY.appStore, 'Get VolleyTally on the App Store'));
+      } else {
+        actions.appendChild(storeButton(VOLLEYTALLY.appStore, 'Get VolleyTally on the App Store'));
+        actions.appendChild(storeButton(VOLLEYTALLY.playStore, 'Get VolleyTally on Google Play'));
+      }
+    }
+
+    var plat = platform();
 
     if (!code) {
-      document.getElementById('no-code').hidden = false;
-      var storeBtn = document.createElement('a');
-      storeBtn.className = 'button button-quiet';
-      storeBtn.href = storeHref;
-      storeBtn.rel = 'noopener';
-      storeBtn.textContent = storeLabel;
-      actions.appendChild(storeBtn);
+      var problem = document.getElementById('no-code');
+      if (badCode) problem.textContent = 'That match code does not look right. Ask whoever shared it to send it again.';
+      problem.hidden = false;
+      addStores(plat);
       actions.hidden = false;
       return;
     }
@@ -99,21 +133,26 @@
     });
     codeBox.hidden = false;
 
-    var open = document.createElement('a');
-    open.className = 'button button-primary';
-    open.href = VOLLEYTALLY.scheme(code);
-    open.textContent = 'Open in VolleyTally';
-    actions.appendChild(open);
-
-    var store = document.createElement('a');
-    store.className = 'button button-quiet';
-    store.href = storeHref;
-    store.rel = 'noopener';
-    store.textContent = storeLabel;
-    actions.appendChild(store);
+    if (plat !== 'other') {
+      var open = document.createElement('a');
+      open.className = 'button button-primary';
+      open.href = VOLLEYTALLY.scheme(code);
+      open.textContent = 'Open in VolleyTally';
+      actions.appendChild(open);
+    }
+    addStores(plat);
     actions.hidden = false;
 
-    alt.innerHTML = 'Already have the app? Open it, choose <strong>Watch a live match</strong>, and enter code <strong>' + code + '</strong>.';
+    if (plat === 'other') {
+      alt.textContent = 'Open this link on a phone, or enter the code in VolleyTally.';
+    } else {
+      var strong = function (text) {
+        var el = document.createElement('strong');
+        el.textContent = text;
+        return el;
+      };
+      alt.append('Already have the app? Open it, choose ', strong('Watch a live match'), ', and enter code ', strong(code), '.');
+    }
     alt.hidden = false;
   })();
   </script>
