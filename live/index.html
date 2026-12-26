@@ -146,7 +146,12 @@
     if (plat === 'other') {
       alt.textContent = 'Open this link on a phone, or enter the code in VolleyTally.';
     } else {
-      alt.innerHTML = 'Already have the app? Open it, choose <strong>Watch a live match</strong>, and enter code <strong>' + code + '</strong>.';
+      var strong = function (text) {
+        var el = document.createElement('strong');
+        el.textContent = text;
+        return el;
+      };
+      alt.append('Already have the app? Open it, choose ', strong('Watch a live match'), ', and enter code ', strong(code), '.');
     }
     alt.hidden = false;
   })();
