@@ -80,7 +80,8 @@
     if (code) {
       try { code = decodeURIComponent(code); } catch (e) { /* keep it raw; it fails validation */ }
       code = code.trim().toUpperCase();
-      if (!CODE_PATTERN.test(code)) { badCode = true; code = null; }
+      if (!code) { code = null; }
+      else if (!CODE_PATTERN.test(code)) { badCode = true; code = null; }
     }
 
     var codeBox = document.getElementById('code-box');
